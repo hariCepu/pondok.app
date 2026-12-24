@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use App\Models\Kamar;
+use App\Models\StatusKamar;
+use App\Support\TamuPenerimaan;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\StatusKamar;
-use App\Models\Kamar;
+use Illuminate\Support\Facades\DB;
 
 class TamuRombongan extends Model
 {
@@ -34,6 +36,7 @@ class TamuRombongan extends Model
         'kode_qrcodes',
         'status_kunjungan',
         'catatan',
+        'foto',
     ];
 
     protected function casts(): array
@@ -82,11 +85,23 @@ class TamuRombongan extends Model
                     static::updateStatusKamar($rombongan->kamar_id, 'Ada Tamu');
                 }
             }
+
+            if ($rombongan->wasChanged('foto')) {
+                $oldFoto = $rombongan->getOriginal('foto');
+
+                if ($oldFoto && $oldFoto !== $rombongan->foto) {
+                    DB::afterCommit(fn () => TamuPenerimaan::hapusFoto($oldFoto));
+                }
+            }
         });
 
         static::deleted(function ($rombongan) {
             if ($rombongan->kamar_id && $rombongan->status_menginap) {
                 static::updateStatusKamar($rombongan->kamar_id, 'Kosong');
+            }
+
+            if ($rombongan->foto) {
+                DB::afterCommit(fn () => TamuPenerimaan::hapusFoto($rombongan->foto));
             }
         });
     }

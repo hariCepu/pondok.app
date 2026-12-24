@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Support\TamuPenerimaan;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class Tamu extends Model
@@ -33,6 +35,7 @@ class Tamu extends Model
         'qrcode',
         'status_kunjungan',
         'catatan',
+        'foto',
     ];
 
     protected function casts(): array
@@ -116,11 +119,23 @@ class Tamu extends Model
                     static::updateStatusKamar($tamu->kamar_id, 'Ada Tamu');
                 }
             }
+
+            if ($tamu->wasChanged('foto')) {
+                $oldFoto = $tamu->getOriginal('foto');
+
+                if ($oldFoto && $oldFoto !== $tamu->foto) {
+                    DB::afterCommit(fn () => TamuPenerimaan::hapusFoto($oldFoto));
+                }
+            }
         });
 
         static::deleted(function ($tamu) {
             if ($tamu->kamar_id) {
                 static::updateStatusKamar($tamu->kamar_id, 'Kosong');
+            }
+
+            if ($tamu->foto) {
+                DB::afterCommit(fn () => TamuPenerimaan::hapusFoto($tamu->foto));
             }
         });
     }

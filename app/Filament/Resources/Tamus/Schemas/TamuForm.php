@@ -7,6 +7,7 @@ use App\Models\Qrcode;
 use Carbon\Carbon;
 use Filament\Actions\Action;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -27,7 +28,13 @@ class TamuForm
     {
         return $schema->components([
 
+            View::make('tamu-theme'),
+            View::make('tamu-header'),
+
             Section::make('DATA UTAMA')
+                ->icon('heroicon-o-user-circle')
+                ->description('Informasi utama tamu perorangan.')
+                ->extraAttributes(['class' => 'tamu-card'])
                 ->schema([
 
                     Grid::make(['default' => 1, 'md' => 2])->schema([
@@ -81,6 +88,9 @@ class TamuForm
                 ]),
 
             Section::make('IDENTITAS')
+                ->icon('heroicon-o-identification')
+                ->description('Data identitas tamu perorangan.')
+                ->extraAttributes(['class' => 'tamu-card'])
                 ->schema([
 
                     Grid::make(['default' => 1, 'md' => 2])->schema([
@@ -101,19 +111,30 @@ class TamuForm
                 ]),
 
             Section::make('QR CODE')
+                ->icon('heroicon-o-qr-code')
+                ->description('Pilih QR Code tamu yang tersedia atau scan melalui kamera.')
+                ->extraAttributes(['class' => 'tamu-card'])
                 ->schema([
 
                     Grid::make(['default' => 1, 'md' => 2])->schema([
 
                         Select::make('qrcode')
                             ->label('QR Code')
-                            ->options(fn () => Qrcode::whereNull('tamu_id')->pluck('code', 'code'))
+                            ->options(function ($record = null) {
+                                $options = Qrcode::whereNull('tamu_id')->pluck('code', 'code');
+
+                                if ($record?->qrcode) {
+                                    $options->put($record->qrcode, $record->qrcode);
+                                }
+
+                                return $options;
+                            })
                             ->searchable()
                             ->placeholder('Pilih QR Code yang tersedia...')
                             ->live()
                             ->hint(fn () => 'Tersedia: '.Qrcode::whereNull('tamu_id')->count())
                             ->suffixActions([
-                                Action::make('refresh')
+                                Action::make('refresh_qrcode_tamu')
                                     ->icon('heroicon-o-arrow-path')
                                     ->label('Refresh')
                                     ->action(fn (Set $set) => $set('qrcode', null)),
@@ -122,7 +143,7 @@ class TamuForm
                         TextEntry::make('qrcode_preview')
                             ->label('Preview')
                             ->html()
-                            ->state(function ($get) {
+                            ->state(function (Get $get) {
                                 $code = $get('qrcode');
                                 if (! $code) {
                                     $available = Qrcode::whereNull('tamu_id')->count();
@@ -142,19 +163,35 @@ class TamuForm
 
                 ]),
 
+            Section::make('FOTO PENGUNJUNG')
+                ->icon('heroicon-o-camera')
+                ->description('Ambil foto pengunjung menggunakan webcam. Foto akan disimpan bersama data tamu.')
+                ->extraAttributes(['class' => 'tamu-card'])
+                ->schema([
+                    View::make('tamu-webcam'),
+                    Hidden::make('foto'),
+                ]),
+
             Section::make('STATUS MENGINAP')
+                ->icon('heroicon-o-home-modern')
+                ->description('Aktifkan jika tamu menginap.')
+                ->extraAttributes(['class' => 'tamu-card'])
                 ->schema([
 
                     Grid::make(['default' => 1, 'md' => 2])->schema([
 
                         Toggle::make('status_menginap')
                             ->label('Menginap?')
+                            ->default(false)
                             ->live(),
 
                     ]),
                 ]),
 
             Section::make('INAP')
+                ->icon('heroicon-o-building-office-2')
+                ->description('Informasi kamar dan durasi menginap.')
+                ->extraAttributes(['class' => 'tamu-card'])
                 ->visible(fn (Get $get): bool => $get('status_menginap'))
                 ->schema([
 
@@ -187,14 +224,12 @@ class TamuForm
                         DatePicker::make('tanggal_checkin')
                             ->label('Tanggal Check-in')
                             ->live()
-                            ->afterStateUpdated(fn ($state, Set $set, Get $get) => self::hitungLamaInap($set, $get)
-                            ),
+                            ->afterStateUpdated(fn ($state, Set $set, Get $get) => self::hitungLamaInap($set, $get)),
 
                         DatePicker::make('tanggal_checkout')
                             ->label('Tanggal Check-out')
                             ->live()
-                            ->afterStateUpdated(fn ($state, Set $set, Get $get) => self::hitungLamaInap($set, $get)
-                            ),
+                            ->afterStateUpdated(fn ($state, Set $set, Get $get) => self::hitungLamaInap($set, $get)),
 
                         TextInput::make('lama_menginap')
                             ->label('Lama Menginap (Hari)')
@@ -212,6 +247,9 @@ class TamuForm
                 ]),
 
             Section::make('STATUS')
+                ->icon('heroicon-o-flag')
+                ->description('Status kunjungan tamu.')
+                ->extraAttributes(['class' => 'tamu-card'])
                 ->schema([
 
                     Grid::make(['default' => 1, 'md' => 2])->schema([
@@ -232,6 +270,9 @@ class TamuForm
                 ]),
 
             Section::make('CATATAN')
+                ->icon('heroicon-o-chat-bubble-left-ellipsis')
+                ->description('Catatan tambahan untuk kunjungan ini.')
+                ->extraAttributes(['class' => 'tamu-card'])
                 ->schema([
 
                     Textarea::make('catatan')

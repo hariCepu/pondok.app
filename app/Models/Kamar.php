@@ -35,4 +35,14 @@ class Kamar extends Model
     {
         return $this->hasMany(Tamu::class);
     }
+
+    public function transaksi()
+    {
+        return $this->hasMany(KamarTransaksi::class);
+    }
+
+    public function transaksiAktif()
+    {
+        return $this->hasOne(KamarTransaksi::class)->where('status', KamarTransaksi::STATUS_AKTIF);
+    }
 }

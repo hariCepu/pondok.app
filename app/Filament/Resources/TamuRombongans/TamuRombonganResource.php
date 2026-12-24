@@ -21,11 +21,11 @@ class TamuRombonganResource extends Resource
 {
     protected static ?string $model = TamuRombongan::class;
 
-    protected static ?string $navigationLabel = 'TAMU ROMBONGAN';
+    protected static ?string $navigationLabel = 'PENERIMAAN TAMU';
 
-    protected static ?string $modelLabel = 'TAMU ROMBONGAN';
+    protected static ?string $modelLabel = 'PENERIMAAN TAMU';
 
-    protected static ?string $pluralModelLabel = 'TAMU ROMBONGAN';
+    protected static ?string $pluralModelLabel = 'PENERIMAAN TAMU';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUserGroup;
 

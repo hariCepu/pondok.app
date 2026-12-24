@@ -28,11 +28,11 @@ class TamuResource extends Resource
     protected static string|\UnitEnum|null $navigationGroup =
         'PENGUNJUNG';
 
-    protected static ?string $navigationLabel = 'Tamu';
+    protected static ?string $navigationLabel = 'DATA KUNJUNGAN TAMU';
 
     protected static ?string $modelLabel = 'Tamu';
 
-    protected static ?string $pluralModelLabel = 'DATA TAMU';
+    protected static ?string $pluralModelLabel = 'DATA KUNJUNGAN TAMU';
 
     protected static ?string $recordTitleAttribute = 'nama_tamu';
 

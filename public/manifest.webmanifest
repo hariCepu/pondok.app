@@ -1,0 +1,59 @@
+{
+  "id": "/admin",
+  "name": "Pondok App - APP PONPES MINHAJURROSYIIDIN",
+  "short_name": "Pondok App",
+  "description": "Aplikasi administrasi dan manajemen Pondok Pesantren Minhajurrosyidin.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "/admin",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "theme_color": "#166534",
+  "background_color": "#f0fdf4",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard Kamar Tamu",
+      "short_name": "Kamar Tamu",
+      "description": "Check-in dan check-out kamar tamu",
+      "url": "/admin/dashboard-kamar-tamu",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Scan QR Code",
+      "short_name": "Scan QR",
+      "description": "Scan QR code tamu",
+      "url": "/admin/tamus/scan",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Laporan Kamar Terisi",
+      "short_name": "Laporan Kamar",
+      "description": "Laporan kamar terisi tamu",
+      "url": "/admin/laporan-kamar-terisi",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

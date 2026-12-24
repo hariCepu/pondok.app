@@ -1,4 +1,4 @@
-p<?php
+<?php
 
 namespace App\Filament\Resources\ChecklistKebersihans\Schemas;
 

@@ -8,6 +8,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Enums\RecordActionsPosition;
 use Filament\Tables\Table;
@@ -18,6 +19,13 @@ class TamuRombongansTable
     {
         return $table
             ->columns([
+
+                ImageColumn::make('foto')
+                    ->label('FOTO')
+                    ->disk('public')
+                    ->square()
+                    ->placeholder('Belum ada')
+                    ->toggleable(),
 
                 TextColumn::make('nama_rombongan')
                     ->label('NAMA ROMBONGAN')

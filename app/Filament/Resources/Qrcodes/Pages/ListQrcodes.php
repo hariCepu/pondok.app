@@ -15,6 +15,8 @@ class ListQrcodes extends ListRecords
 {
     protected static string $resource = QrcodeResource::class;
 
+    protected static ?string $title = 'BIKIN QRCODE';
+
     protected function getHeaderActions(): array
     {
         return [

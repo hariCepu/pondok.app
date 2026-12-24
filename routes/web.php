@@ -1,7 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LaporanKamarTerisiExportController;
 use App\Http\Controllers\PortalController;
+use Illuminate\Support\Facades\Route;
 use App\Models\Tamu;
 use App\Models\TamuRombongan;
 use App\Models\Pengaturan;
@@ -814,6 +815,10 @@ Route::get('/pertamanan/laporan', function (\Illuminate\Http\Request $request) {
     ));
 
 })->name('pertamanan-laporan')->middleware('auth');
+
+Route::get('/admin/laporan-kamar-terisi/export', LaporanKamarTerisiExportController::class)
+    ->name('laporan-kamar-terisi.export')
+    ->middleware('auth');
 
 /*
 |--------------------------------------------------------------------------

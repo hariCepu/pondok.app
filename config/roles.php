@@ -42,11 +42,11 @@ return [
         'KelompokKebersihanResource' => ['label' => 'Kelompok Kebersihan',    'group' => 'Kebersihan'],
         'ChecklistKebersihanResource' => ['label' => 'Checklist Kebersihan',  'group' => 'Kebersihan'],
 
-        'TamuResource' => ['label' => 'Tamu',                   'group' => 'Tamu'],
-        'TamuRombonganResource' => ['label' => 'Rombongan Tamu',         'group' => 'Tamu'],
+        'TamuResource' => ['label' => 'Data Kunjungan Tamu',    'group' => 'Tamu'],
+        'TamuRombonganResource' => ['label' => 'Penerimaan Tamu',        'group' => 'Tamu'],
         'KategoriTamuResource' => ['label' => 'Kategori Tamu',          'group' => 'Tamu'],
         'BookingKunjunganResource' => ['label' => 'Booking Kunjungan',      'group' => 'Tamu'],
-        'QrcodeResource' => ['label' => 'QR Code',                'group' => 'Tamu'],
+        'QrcodeResource' => ['label' => 'BIKIN QRCODE',           'group' => 'Tamu'],
 
         'DeviceResource' => ['label' => 'Device',                 'group' => 'Sistem'],
         'DeviceLogResource' => ['label' => 'Device Log',             'group' => 'Sistem'],
@@ -111,6 +111,8 @@ return [
         'LaporanUKP' => ['label' => 'Laporan Kesehatan UKP',              'group' => 'Bidang Kesehatan'],
         'DashboardBengkelSopir' => ['label' => 'Dashboard Bengkel & Sopir', 'group' => 'Bidang Bengkel & Sopir'],
         'LaporanBengkelSopir' => ['label' => 'Laporan Bengkel & Sopir',     'group' => 'Bidang Bengkel & Sopir'],
+        'DashboardKamarTamu' => ['label' => 'Dashboard Kamar Tamu', 'group' => 'Tamu'],
+        'LaporanKamarTerisi' => ['label' => 'Laporan Kamar Terisi Tamu', 'group' => 'Tamu'],
         'DashboardPertamanan' => ['label' => 'Dashboard Pertamanan & Green House', 'group' => 'Bidang Pertamanan & Green House'],
         'LaporanPertamanan' => ['label' => 'Laporan Pertamanan & Green House',     'group' => 'Bidang Pertamanan & Green House'],
     ],

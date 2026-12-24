@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\TamuRombongans\Schemas;
 
 use Filament\Infolists\Components\IconEntry;
+use Filament\Infolists\Components\ImageEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Html;
@@ -48,6 +49,18 @@ class TamuRombonganInfolist
                                 ->label('Anak-anak / Balita'),
 
                         ]),
+                    ]),
+
+                Section::make('FOTO PENGUNJUNG')
+                    ->icon('heroicon-o-camera')
+                    ->schema([
+                        ImageEntry::make('foto')
+                            ->label('Foto Pengunjung')
+                            ->disk('public')
+                            ->imageHeight('auto')
+                            ->imageWidth('min(100%, 320px)')
+                            ->extraImgAttributes(['style' => 'height:auto;max-width:100%;border-radius:0.75rem;object-fit:contain;'])
+                            ->placeholder('Belum ada foto pengunjung'),
                     ]),
 
                 Section::make('QR CODE ANGGOTA')

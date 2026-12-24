@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Tamus\Pages;
 use App\Filament\Resources\Tamus\TamuResource;
 use App\Models\Qrcode;
 use App\Models\Tamu;
+use App\Models\TamuRombongan;
 use BackedEnum;
 use Carbon\Carbon;
 use Filament\Actions\Action;
@@ -38,6 +39,8 @@ class ScanQrcode extends Page
     public ?Tamu $scannedTamu = null;
 
     public ?Qrcode $scannedQrcode = null;
+
+    public ?TamuRombongan $scannedRombongan = null;
 
     public bool $scanned = false;
 
@@ -82,17 +85,11 @@ class ScanQrcode extends Page
                                     ->label('Status QR Code')
                                     ->html()
                                     ->state(function () {
-                                        if (! $this->scannedQrcode) {
-                                            return '<span class="text-gray-400">Tidak ditemukan</span>';
+                                        if ($this->scannedRombongan) {
+                                            return '<span style="display:inline-block;padding:2px 8px;border-radius:4px;background:#dcfce7;color:#166534;font-size:12px;font-weight:700">VALID — ANGGOTA ROMBONGAN</span>';
                                         }
-                                        if ($this->scannedTamu) {
-                                            $badge = match ($this->scannedTamu->status_kunjungan) {
-                                                'Masuk' => 'bg-info',
-                                                'Menginap' => 'bg-primary',
-                                                'Keluar', 'Selesai' => 'bg-gray-500',
-                                                default => 'bg-warning',
-                                            };
 
+                                        if ($this->scannedTamu) {
                                             return sprintf(
                                                 '<span class="px-2 py-1 rounded text-white text-sm %s">%s</span>',
                                                 match ($this->scannedTamu->status_kunjungan) {
@@ -106,6 +103,10 @@ class ScanQrcode extends Page
                                             );
                                         }
 
+                                        if (! $this->scannedQrcode) {
+                                            return '<span style="display:inline-block;padding:2px 8px;border-radius:4px;background:#fee2e2;color:#991b1b;font-size:12px;font-weight:700">TIDAK DIKENAL</span>';
+                                        }
+
                                         return '<span class="text-success font-bold">TERSEDIA</span>';
                                     }),
 
@@ -113,8 +114,44 @@ class ScanQrcode extends Page
                                     ->label('Informasi Tamu')
                                     ->html()
                                     ->state(function () {
+                                        if ($this->scannedRombongan) {
+                                            $r = $this->scannedRombongan;
+                                            $statusColor = match ($r->status_kunjungan) {
+                                                'Menunggu' => '#f59e0b',
+                                                'Masuk' => '#06b6d4',
+                                                'Menginap' => '#6366f1',
+                                                'Keluar', 'Selesai' => '#6b7280',
+                                                default => '#9ca3af',
+                                            };
+
+                                            return sprintf(
+                                                '<div class="space-y-1">
+                                                    <div class="text-lg font-bold">%s</div>
+                                                    <table class="table-auto text-sm">
+                                                        <tr><td class="pr-3 text-gray-500">Jenis</td><td>Anggota Rombongan</td></tr>
+                                                        <tr><td class="pr-3 text-gray-500">Ketua</td><td>%s</td></tr>
+                                                        <tr><td class="pr-3 text-gray-500">Asal</td><td>%s</td></tr>
+                                                        <tr><td class="pr-3 text-gray-500">Jumlah Anggota</td><td>%s orang</td></tr>
+                                                        <tr><td class="pr-3 text-gray-500">Status</td><td><span style="background:%s;color:white;padding:2px 8px;border-radius:4px;font-size:12px">%s</span></td></tr>
+                                                        <tr><td class="pr-3 text-gray-500">QR Anggota</td><td>%s</td></tr>
+                                                    </table>
+                                                </div>',
+                                                e($r->nama_rombongan ?: '-'),
+                                                e($r->ketua_rombongan ?: '-'),
+                                                e($r->asal ?: '-'),
+                                                e((string) ($r->jumlah_tamu ?: 1)),
+                                                $statusColor,
+                                                e($r->status_kunjungan ?: 'Menunggu'),
+                                                e($this->qrcode)
+                                            );
+                                        }
+
                                         if (! $this->scannedTamu) {
-                                            return '<p class="text-gray-400">Belum ada tamu</p>';
+                                            if (! $this->scannedQrcode) {
+                                                return '<p style="color:#dc2626;font-weight:600">QR tidak dikenal atau tidak valid.</p>';
+                                            }
+
+                                            return '<p class="text-gray-500">QR Code tersedia, belum ada tamu.</p>';
                                         }
                                         $t = $this->scannedTamu;
                                         $color = match ($t->status_kunjungan) {
@@ -146,8 +183,8 @@ class ScanQrcode extends Page
                                             $color,
                                             e($t->status_kunjungan),
                                             $t->tanggal_kunjungan ? ($t->tanggal_kunjungan instanceof Carbon ? $t->tanggal_kunjungan->format('d M Y') : $t->tanggal_kunjungan) : '-',
-                                            $t->jam_masuk ? substr($t->jam_masuk, 0, 5) : '-',
-                                            $t->jam_keluar ? substr($t->jam_keluar, 0, 5) : '-'
+                                            $this->formatJam($t->jam_masuk),
+                                            $this->formatJam($t->jam_keluar)
                                         );
                                     }),
 
@@ -158,16 +195,19 @@ class ScanQrcode extends Page
             ]);
     }
 
-    public function scanQrcode(): void
+    public function scanQrcode(?string $code = null): void
     {
-        $code = $this->qrcode;
+        $code = trim((string) ($code ?? $this->qrcode));
+        $this->qrcode = $code;
 
         $this->scanned = false;
         $this->scannedTamu = null;
         $this->scannedQrcode = null;
+        $this->scannedRombongan = null;
 
-        if (! $code) {
+        if ($code === '') {
             $this->dispatch('scan-error');
+            $this->dispatchScanResult('error', 'QR Code kosong. Silakan scan ulang.');
 
             return;
         }
@@ -185,50 +225,134 @@ class ScanQrcode extends Page
         }
 
         if (! $this->scannedTamu) {
+            $rombongan = $this->findRombonganByQr($code);
+
+            if ($rombongan) {
+                $this->scannedRombongan = $rombongan;
+                $this->scanned = true;
+
+                Notification::make()
+                    ->title('QR anggota rombongan valid')
+                    ->body($rombongan->nama_rombongan.' • Ketua: '.($rombongan->ketua_rombongan ?: '-'))
+                    ->success()
+                    ->send();
+
+                $this->dispatchScanResult('success', 'QR anggota rombongan valid: '.$rombongan->nama_rombongan);
+
+                return;
+            }
+
+            if (! $this->scannedQrcode) {
+                $message = 'QR tidak dikenal atau tidak valid.';
+                $this->scanned = true;
+
+                Notification::make()
+                    ->title($message)
+                    ->warning()
+                    ->send();
+
+                $this->dispatchScanResult('error', $message);
+
+                return;
+            }
+
+            $this->scanned = true;
+
             Notification::make()
                 ->title('QR Code tersedia, belum ada tamu')
                 ->warning()
                 ->send();
-            $this->scanned = true;
+
+            $this->dispatchScanResult('error', 'QR Code tersedia, belum ada tamu.');
 
             return;
         }
 
         $status = $this->scannedTamu->status_kunjungan;
 
-        if (in_array($status, ['Menunggu'])) {
+        if (in_array($status, ['Menunggu'], true)) {
             $this->scannedTamu->update([
                 'status_kunjungan' => 'Masuk',
                 'jam_masuk' => now(),
                 'tanggal_kunjungan' => now(),
             ]);
+
+            $message = "{$this->scannedTamu->nama_tamu} — Check In berhasil";
+
             Notification::make()
-                ->title("{$this->scannedTamu->nama_tamu} — Check In berhasil")
+                ->title($message)
                 ->success()
                 ->send();
-        } elseif (in_array($status, ['Masuk', 'Menginap'])) {
+
+            $this->dispatchScanResult('success', $message);
+        } elseif (in_array($status, ['Masuk', 'Menginap'], true)) {
             $this->scannedTamu->update([
                 'status_kunjungan' => 'Keluar',
                 'tanggal_checkout' => now(),
                 'jam_keluar' => now(),
             ]);
+
             if ($this->scannedQrcode) {
                 $this->scannedQrcode->update([
                     'tamu_id' => null,
                     'status' => 'aktif',
                 ]);
             }
+
+            $message = "{$this->scannedTamu->nama_tamu} — Check Out berhasil. QR Code siap dipakai lagi";
+
             Notification::make()
-                ->title("{$this->scannedTamu->nama_tamu} — Check Out berhasil. QR Code siap dipakai lagi")
+                ->title($message)
                 ->success()
                 ->send();
-        } elseif (in_array($status, ['Keluar', 'Selesai'])) {
+
+            $this->dispatchScanResult('success', $message);
+        } elseif (in_array($status, ['Keluar', 'Selesai'], true)) {
+            $message = "{$this->scannedTamu->nama_tamu} — Sudah Check Out sebelumnya";
+
             Notification::make()
-                ->title("{$this->scannedTamu->nama_tamu} — Sudah Check Out sebelumnya")
+                ->title($message)
                 ->info()
                 ->send();
+
+            $this->dispatchScanResult('info', $message);
+        } else {
+            $message = "{$this->scannedTamu->nama_tamu} — Status kunjungan: {$status}";
+
+            Notification::make()
+                ->title($message)
+                ->info()
+                ->send();
+
+            $this->dispatchScanResult('info', $message);
         }
 
         $this->scanned = true;
+    }
+
+    protected function findRombonganByQr(string $code): ?TamuRombongan
+    {
+        return TamuRombongan::query()
+            ->whereNotNull('kode_qrcodes')
+            ->get()
+            ->first(fn (TamuRombongan $rombongan): bool => in_array($code, (array) ($rombongan->kode_qrcodes ?? []), true));
+    }
+
+    protected function dispatchScanResult(string $status, string $message): void
+    {
+        $this->dispatch('qr-scan-result', status: $status, message: $message);
+    }
+
+    protected function formatJam(mixed $value): string
+    {
+        if (blank($value)) {
+            return '-';
+        }
+
+        try {
+            return Carbon::parse((string) $value)->format('H:i');
+        } catch (\Throwable) {
+            return substr((string) $value, 0, 5);
+        }
     }
 }

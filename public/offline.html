@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#166534">
+    <title>Offline - Pondok App</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --green-900: #14532d;
+            --green-800: #166534;
+            --green-700: #15803d;
+            --green-100: #dcfce7;
+            --green-50: #f0fdf4;
+            --ink: #0f172a;
+            --muted: #475569;
+            --card: #ffffff;
+            --border: #bbf7d0;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            min-height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: grid;
+            place-items: center;
+            min-height: 100dvh;
+            padding: 1.25rem;
+            background:
+                radial-gradient(circle at top left, rgba(34, 197, 94, 0.18), transparent 42%),
+                radial-gradient(circle at bottom right, rgba(22, 101, 52, 0.16), transparent 45%),
+                linear-gradient(145deg, #f0fdf4 0%, #ffffff 58%, #ecfdf5 100%);
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .offline-card {
+            width: min(100%, 32rem);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 1.5rem;
+            background: var(--card);
+            box-shadow: 0 30px 70px -40px rgba(20, 83, 45, 0.55);
+        }
+
+        .offline-hero {
+            padding: 1.6rem 1.5rem 1.35rem;
+            background: linear-gradient(140deg, var(--green-800), var(--green-900));
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .offline-logo {
+            width: 5rem;
+            height: 5rem;
+            padding: 0.25rem;
+            border-radius: 1.25rem;
+            background: #ffffff;
+            box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.45);
+            object-fit: contain;
+        }
+
+        .offline-hero h1 {
+            margin: 0.85rem 0 0.35rem;
+            font-size: clamp(1.25rem, 4vw, 1.6rem);
+            line-height: 1.2;
+        }
+
+        .offline-hero p {
+            margin: 0;
+            color: rgba(240, 253, 244, 0.86);
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+
+        .offline-body {
+            padding: 1.35rem 1.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .offline-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.38rem 0.7rem;
+            border-radius: 9999px;
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+        }
+
+        .offline-badge::before {
+            content: "";
+            width: 0.45rem;
+            height: 0.45rem;
+            border-radius: 50%;
+            background: #d97706;
+        }
+
+        .offline-body h2 {
+            margin: 0.9rem 0 0.4rem;
+            font-size: 1.05rem;
+            color: var(--green-900);
+        }
+
+        .offline-body p {
+            margin: 0 auto;
+            max-width: 26rem;
+            color: var(--muted);
+            font-size: 0.8rem;
+            line-height: 1.6;
+        }
+
+        .offline-note {
+            margin-top: 1rem;
+            padding: 0.75rem 0.85rem;
+            border: 1px solid #fde68a;
+            border-radius: 0.8rem;
+            background: #fffbeb;
+            color: #78350f;
+            font-size: 0.74rem;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        .offline-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.55rem;
+            margin-top: 1.1rem;
+        }
+
+        .offline-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 2.75rem;
+            padding: 0.55rem 1.1rem;
+            border: 1px solid transparent;
+            border-radius: 0.8rem;
+            background: var(--green-700);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .offline-btn:hover { background: var(--green-800); }
+
+        .offline-btn.is-secondary {
+            border-color: #86efac;
+            background: #ffffff;
+            color: var(--green-800);
+        }
+
+        .offline-btn.is-secondary:hover { background: var(--green-50); }
+
+        .offline-status {
+            margin-top: 0.85rem;
+            min-height: 1.1rem;
+            color: var(--muted);
+            font-size: 0.72rem;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --ink: #e2e8f0;
+                --muted: #cbd5e1;
+                --card: #0f172a;
+                --border: #14532d;
+            }
+
+            body {
+                background: linear-gradient(145deg, #07120c 0%, #0f172a 65%, #052e16 100%);
+            }
+
+            .offline-body h2 { color: #86efac; }
+            .offline-note { background: #1c1917; border-color: #78350f; color: #fde68a; }
+            .offline-btn.is-secondary { background: #0f172a; color: #86efac; border-color: #166534; }
+        }
+    </style>
+</head>
+<body>
+    <main class="offline-card">
+        <section class="offline-hero">
+            <img src="/icons/icon-192.png" alt="Pondok App" class="offline-logo">
+            <h1>Koneksi Tidak Tersedia</h1>
+            <p>Pondok App - APP PONPES MINHAJURROSYIIDIN</p>
+        </section>
+
+        <section class="offline-body">
+            <span class="offline-badge">Mode Offline</span>
+            <h2>Data admin tidak dapat diakses saat offline</h2>
+            <p>Halaman admin berisi data tamu dan transaksi yang bersifat privat, sehingga tidak disimpan untuk mode offline. Sambungkan kembali perangkat ke internet untuk melanjutkan pekerjaan Anda.</p>
+
+            <div class="offline-note">
+                <strong>Penting:</strong> Check-in, check-out, presensi, dan perubahan data tidak dapat diproses saat offline. Aplikasi tidak akan menampilkan perubahan palsu sampai koneksi kembali tersedia.
+            </div>
+
+            <div class="offline-actions">
+                <button type="button" class="offline-btn" id="retryBtn" onclick="window.location.reload()">
+                    Coba Sambungkan Lagi
+                </button>
+                <a href="/admin" class="offline-btn is-secondary">Buka Admin</a>
+            </div>
+
+            <div class="offline-status" id="offlineStatus" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            var status = document.getElementById('offlineStatus');
+            var retry = document.getElementById('retryBtn');
+            var updateOnline = function () {
+                if (status) {
+                    status.textContent = navigator.onLine
+                        ? 'Koneksi terdeteksi. Tekan Coba Sambungkan Lagi untuk memuat ulang aplikasi.'
+                        : 'Perangkat masih offline.';
+                }
+            };
+            window.addEventListener('online', updateOnline);
+            window.addEventListener('offline', updateOnline);
+            if (retry) {
+                retry.addEventListener('click', function () {
+                    status.textContent = 'Menghubungkan kembali...';
+                });
+            }
+            updateOnline();
+        })();
+    </script>
+</body>
+</html>

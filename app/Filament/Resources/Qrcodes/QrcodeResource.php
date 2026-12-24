@@ -27,11 +27,11 @@ class QrcodeResource extends Resource
     protected static string|\UnitEnum|null $navigationGroup =
         'PENGUNJUNG';
 
-    protected static ?string $navigationLabel = 'QR Code';
+    protected static ?string $navigationLabel = 'BIKIN QRCODE';
 
     protected static ?string $modelLabel = 'QR Code';
 
-    protected static ?string $pluralModelLabel = 'DATA QR CODE';
+    protected static ?string $pluralModelLabel = 'BIKIN QRCODE';
 
     protected static ?string $recordTitleAttribute = 'code';
 

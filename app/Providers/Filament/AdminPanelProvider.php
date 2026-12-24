@@ -2,17 +2,21 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Dashboard;
+use App\Filament\Pages\DashboardKamarTamu;
+use App\Filament\Pages\LaporanKamarTerisi;
 use App\Http\Middleware\RedirectWaliFromAdmin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
-use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Assets\Css;
 use Filament\Support\Colors\Color;
+use Filament\Support\Enums\Width;
 use Filament\Support\Facades\FilamentAsset;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -33,12 +37,25 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->passwordReset() // 👈 INI YANG BENAR (bukan authPasswordReset)
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::Green,
             ])
+            ->brandLogo(asset('icons/logo.png'))
+            ->brandLogoHeight('2.25rem')
+            ->favicon(asset('icons/favicon-32.png'))
+            ->sidebarCollapsibleOnDesktop()
+            ->sidebarWidth('18rem')
+            ->collapsedSidebarWidth('4.75rem')
+            ->maxContentWidth(Width::SevenExtraLarge)
+            ->renderHook(PanelsRenderHook::HEAD_START, fn () => view('filament.partials.pwa-head'))
+            ->renderHook(PanelsRenderHook::STYLES_AFTER, fn () => view('filament.partials.pwa-styles'))
+            ->renderHook(PanelsRenderHook::TOPBAR_END, fn () => view('filament.partials.pwa-topbar'))
+            ->renderHook(PanelsRenderHook::BODY_END, fn () => view('filament.partials.pwa-body'))
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
                 Dashboard::class,
+                DashboardKamarTamu::class,
+                LaporanKamarTerisi::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
