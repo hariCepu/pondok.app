@@ -1,58 +1,145 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# PondokApp
 
-## About Laravel
+**Sistem Informasi dan Manajemen Pondok Pesantren**
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+PondokApp adalah aplikasi berbasis web untuk membantu pengelolaan administrasi, kegiatan, pelayanan santri, dan operasional pondok pesantren dalam satu sistem terintegrasi.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur dan Modul
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 1. Manajemen Santri dan Pelajar
+- Data santri dan pelajar.
+- Status dan klasifikasi santri.
+- Data kamar dan penempatan santri.
+- Monitoring data santri.
 
-## Learning Laravel
+### 2. Tamu dan Kunjungan
+- Pencatatan data tamu.
+- Kunjungan rombongan.
+- Booking kunjungan.
+- Pencatatan tamu menginap.
+- Cetak kartu dan laporan kunjungan.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 3. Presensi dan Identifikasi
+- Presensi kegiatan.
+- Pemindaian QR Code.
+- Integrasi RFID.
+- Pengelolaan perangkat dan log pemindaian.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 4. Kegiatan dan Pengajian
+- Jadwal kegiatan.
+- Presensi kegiatan.
+- Monitoring kegiatan.
+- Progress pengajian.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### 5. Pelayanan Kesehatan (UKP)
+- Data pasien.
+- Pemeriksaan kesehatan.
+- Rawat jalan dan rawat inap.
+- Monitoring pasien.
+- Pengelolaan obat dan farmasi.
+- Mutasi stok obat.
+- Rujukan dan laporan kesehatan.
 
-## Agentic Development
+### 6. Kebersihan dan Pertamanan
+- Checklist kebersihan.
+- Pengelolaan fasilitas dan kelompok kebersihan.
+- Kegiatan pertamanan.
+- Pengelolaan lokasi dan hasil pertamanan.
+- Laporan dan kas kecil.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 7. Operasional dan Keuangan
+- Antrian dan jadwal makan.
+- Bengkel dan kendaraan.
+- Pencucian kendaraan.
+- Kas kecil operasional.
+
+### 8. Portal Wali Santri
+- Portal informasi wali.
+- Informasi dan monitoring anak.
+- Notifikasi wali santri.
+
+## Teknologi
+
+- **Backend:** PHP dan Laravel
+- **Admin Panel:** Filament
+- **Database:** MySQL atau database lain yang didukung Laravel
+- **Frontend:** Blade, JavaScript, CSS
+- **Build Assets:** Vite
+- **Identifikasi:** QR Code dan RFID
+
+## Persyaratan Sistem
+
+Sebelum instalasi, siapkan:
+
+- PHP sesuai persyaratan versi Laravel pada `composer.json`.
+- Composer.
+- Database MySQL/MariaDB atau database yang didukung.
+- Node.js dan npm.
+- Web server seperti Apache atau Nginx.
+
+## Instalasi
+
+Clone repository:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/hariCepu/pondok.app.git
+cd pondok.app
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Instal dependensi PHP:
 
-## Contributing
+```bash
+composer install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Buat file konfigurasi:
 
-## Code of Conduct
+```bash
+cp .env.example .env
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Atur konfigurasi database pada `.env`, kemudian jalankan:
 
-## Security Vulnerabilities
+```bash
+php artisan key:generate
+php artisan migrate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Instal dependensi frontend:
 
-## License
+```bash
+npm install
+npm run build
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Jalankan aplikasi untuk pengembangan:
+
+```bash
+php artisan serve
+```
+
+Buka aplikasi melalui:
+
+```text
+http://127.0.0.1:8000
+```
+
+> Catatan: Pastikan konfigurasi database dan kebutuhan layanan tambahan sudah disesuaikan sebelum menjalankan aplikasi. Seeder hanya dijalankan jika memang diperlukan dan sudah diperiksa.
+
+## Keamanan
+
+- Jangan mengunggah file `.env` asli ke repository.
+- Jangan menyimpan password, token, API key, atau credential di source code.
+- Gunakan `.env.example` sebagai template konfigurasi.
+- Jangan mengunggah database produksi atau data pribadi santri ke repository publik.
+
+## Repository
+
+GitHub: https://github.com/hariCepu/pondok.app
+
+Branch utama: `main`
+
+## Lisensi
+
+Lisensi dan ketentuan penggunaan proyek ditentukan oleh pemilik repository.
