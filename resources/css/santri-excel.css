@@ -1,0 +1,73 @@
+/* ============================================================
+   Data Santri - Sheet ala Excel
+   Diterapkan hanya di halaman ListSantris (body.santri-excel-page)
+   ============================================================ */
+
+.santri-excel-page .fi-ta-table-wrap {
+    border: 1px solid #b6c0cd;
+    box-shadow: 0 1px 4px rgba(31, 56, 100, 0.08);
+    overflow: hidden;
+}
+
+.santri-excel-page .fi-ta-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.85rem;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Baris judul kolom ala Excel */
+.santri-excel-page .fi-ta-table thead tr:first-child {
+    background-color: #d9e2f3;
+}
+
+.santri-excel-page .fi-ta-table thead th,
+.santri-excel-page .fi-ta-table thead td {
+    background-color: #d9e2f3;
+    color: #1f3864;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    border: 1px solid #bfc9db;
+    padding: 8px 12px;
+    white-space: nowrap;
+    text-align: center;
+}
+
+/* Sel data: semua diberi border kisi ala Excel */
+.santri-excel-page .fi-ta-table tbody td {
+    border: 1px solid #d3d9e2 !important;
+    padding: 7px 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Baris berselang-seling ala Excel */
+.santri-excel-page .fi-ta-table tbody tr:nth-child(even) td:not(.fi-ta-cell-santri-xl-no) {
+    background-color: #f4f7fb;
+}
+
+/* Kolom nomor urut */
+.santri-excel-page .fi-ta-cell-santri-xl-no {
+    background-color: #ecf1f7 !important;
+    color: #44546a;
+    font-weight: 700;
+    text-align: center;
+    width: 48px;
+    border: 1px solid #c7d0dc !important;
+}
+
+.santri-excel-page .fi-ta-cell-santri-xl-no .fi-ta-col {
+    text-align: center !important;
+    width: 100%;
+}
+
+/* Hover ala sel yang dipilih Excel */
+.santri-excel-page .fi-ta-table tbody tr:hover td {
+    background-color: #e8f0fe;
+}
+
+/* Kolom aksi (edit/view) dibuat utuh seperti kolom biasa */
+.santri-excel-page .fi-ta-actions {
+    justify-content: center;
+}

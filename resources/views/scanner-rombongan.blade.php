@@ -1,0 +1,59 @@
+<div x-data="{ scanner: null, showScanner: false, loading: false, error: '' }">
+    <template x-if="showScanner">
+        <div class="mb-2">
+            <div class="text-center" x-show="loading">
+                <p class="text-gray-500 text-sm">Memuat kamera...</p>
+            </div>
+            <div class="text-center text-red-500 text-xs" x-text="error" x-show="error"></div>
+            <div id="qr-reader-rombongan" style="width:100%;max-width:300px;margin:0 auto;" x-init="
+                error = '';
+                if (typeof Html5Qrcode === 'undefined') {
+                    loading = true;
+                    let s = document.createElement('script');
+                    s.src = 'https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';
+                    s.onload = () => { loading = false; startReader(); };
+                    s.onerror = () => { loading = false; error = 'Gagal memuat library'; };
+                    document.head.appendChild(s);
+                } else {
+                    startReader();
+                }
+                function startReader() {
+                    loading = true;
+                    const reader = new Html5Qrcode('qr-reader-rombongan');
+                    scanner = reader;
+                    reader.start(
+                        { facingMode: 'environment' },
+                        { fps: 10, qrbox: { width: 200, height: 200 } },
+                        (decodedText) => {
+                            reader.stop().catch(() => {});
+                            scanner = null;
+                            showScanner = false;
+                            $wire.set('data.scanned_qr_code', decodedText);
+                        },
+                        () => {}
+                    ).then(() => { loading = false; }).catch((err) => {
+                        loading = false;
+                        error = 'Tidak bisa akses kamera: ' + err;
+                        showScanner = false;
+                    });
+                }
+            "></div>
+            <div class="text-center mt-1">
+                <button type="button"
+                    class="text-xs px-2 py-1 rounded bg-gray-200 hover:bg-gray-300"
+                    @click="showScanner = false; if(scanner) { scanner.stop().catch(() => {}); scanner = null; }">
+                    Tutup Kamera
+                </button>
+            </div>
+        </div>
+    </template>
+    <template x-if="!showScanner">
+        <div class="mb-2">
+            <button type="button"
+                class="w-full text-sm px-3 py-2 rounded bg-primary-600 text-white hover:bg-primary-500"
+                @click="showScanner = true">
+                Scan QR via Kamera
+            </button>
+        </div>
+    </template>
+</div>
